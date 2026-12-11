@@ -1,0 +1,9 @@
+package com.testpilot.common;
+
+import org.springframework.http.HttpStatus;
+
+public class ResourceNotFoundException extends TestPilotException {
+    public ResourceNotFoundException(String message) {
+        super(HttpStatus.NOT_FOUND, message);
+    }
+}

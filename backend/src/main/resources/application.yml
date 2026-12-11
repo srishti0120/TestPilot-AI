@@ -1,0 +1,57 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: testpilot-ai
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/testpilot_ai}
+    username: ${SPRING_DATASOURCE_USERNAME:testpilot}
+    password: ${SPRING_DATASOURCE_PASSWORD:testpilot_dev_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: ${TESTPILOT_MAX_UPLOAD_MB:50}MB
+      max-request-size: ${TESTPILOT_MAX_UPLOAD_MB:50}MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+testpilot:
+  jwt:
+    secret: ${TESTPILOT_JWT_SECRET:testpilot-local-dev-jwt-secret-key-override-in-prod-2026}
+    expiration-ms: ${TESTPILOT_JWT_EXPIRATION_MS:86400000}
+  storage:
+    root-dir: ${TESTPILOT_STORAGE_ROOT:./workspaces}
+    max-upload-bytes: ${TESTPILOT_MAX_UPLOAD_BYTES:52428800}
+    max-uncompressed-bytes: ${TESTPILOT_MAX_UNCOMPRESSED_BYTES:209715200}
+    max-zip-entries: ${TESTPILOT_MAX_ZIP_ENTRIES:5000}
+  docker:
+    image: ${TESTPILOT_DOCKER_IMAGE:testpilot-sandbox:latest}
+    timeout-seconds: ${TESTPILOT_EXECUTION_TIMEOUT_SEC:180}
+    cpus: ${TESTPILOT_DOCKER_CPUS:1.0}
+    memory: ${TESTPILOT_DOCKER_MEMORY:1024m}
+    pids-limit: ${TESTPILOT_DOCKER_PIDS_LIMIT:128}
+  llm:
+    enabled: ${TESTPILOT_LLM_ENABLED:false}
+    provider: ${TESTPILOT_LLM_PROVIDER:openai-compatible}
+    base-url: ${TESTPILOT_LLM_BASE_URL:https://api.openai.com/v1}
+    model: ${TESTPILOT_LLM_MODEL:gpt-4o-mini}
+    api-key: ${TESTPILOT_LLM_API_KEY:}
+    timeout-seconds: ${TESTPILOT_LLM_TIMEOUT_SEC:45}
+  cors:
+    allowed-origins: ${TESTPILOT_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
